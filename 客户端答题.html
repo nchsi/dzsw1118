@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>技能答题</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=0,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<!-- 消除iOS点击阴影 -->
+<style>
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fa;color:#333;font-size:16px;line-height:1.6}
+h1{margin:20px 0;text-align:center;font-size:22px;color:#0057b8}
+.card{background:#fff;border-radius:8px;margin:12px auto;padding:16px;max-width:92%;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.q-title{font-weight:600;font-size:17px;margin-bottom:10px}
+textarea{width:100%;height:90px;border:1px solid #ccd0d5;border-radius:4px;padding:10px;font-size:16px;resize:none;box-sizing:border-box}
+.bar{display:flex;align-items:center;margin-top:8px}
+.clear-icon{width:20px;height:20px;margin-right:8px;cursor:pointer}
+.show-btn{margin-left:auto;background:#0057b8;color:#fff;border:none;border-radius:4px;height:36px;padding:0 18px;font-size:15px}
+.answer{display:none;padding:10px 12px;margin-top:10px;background:#f0f8ff;border-left:4px solid #0057b8;font-size:15px;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+</style>
+<script src="https://cdn.bootcdn.net/ajax/libs/fastclick/1.0.6/fastclick.min.js"></script>
+<script>FastClick.attach(document.body)</script>
+</head>
+<body>
+
+<h1>技能答题</h1>
+
+<!-- 题目1 -->
+<div class="card">
+  <div class="q-title">1. 传统的信息流程有哪些缺陷？</div>
+  <textarea id="q1" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q1')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a1')">查看答案</button>
+  </div>
+  <div id="a1" class="answer">
+    1. 业务信息逐级传送，传输所需时长<br>
+    2. 信息传输错误率高，不能准确反映顾客需求<br>
+    3. 信息收集传输成本高。
+  </div>
+</div>
+
+<!-- 题目2 -->
+<div class="card">
+  <div class="q-title">2. 与传统的采购方式相比，电子化采购的主要优势？</div>
+  <textarea id="q2" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q2')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a2')">查看答案</button>
+  </div>
+  <div id="a2" class="answer">
+    1. 降低采购成本<br>
+    2. 获取采购主动权
+  </div>
+</div>
+
+<!-- 题目3 -->
+<div class="card">
+  <div class="q-title">3. 网络营销与传统营销有什么区别？</div>
+  <textarea id="q3" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q3')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a3')">查看答案</button>
+  </div>
+  <div id="a3" class="answer">
+    1. 方便性<br>
+    2. 沟通方式的转变
+  </div>
+</div>
+
+<!-- 题目4 -->
+<div class="card">
+  <div class="q-title">CY 是一家专注于运动健身产品的网上商城。为了创建并有效提升网络品牌，CY 对网站内容进行了搜索引擎优化;通过微信公众号及时发布产品和服务信息:入驻天猫电子商务平台，并购买其首页推广位进行广告宣传。为了提高广告效果，CY 对消费者心理特征进行了调查，发现消费者比较注重产品个性化，经常在网上“货比多家”，此外还发现购物便捷性对消费者购买决策影响显著。根据案例分析回答以下问题: </div>
+  <div class="q-title">4. CY 采用了哪些网络品牌营销手段？</div>    
+  <textarea id="q4" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q4')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a4')">查看答案</button>
+  </div>
+  <div id="a4" class="answer">
+    1. 建立网络营销导向的网上社区。CY通过微信公众号及时发布产品和服务信息。
+  </div>
+</div>
+
+<!-- 题目5 -->
+<div class="card">
+  <div class="q-title">5. CY 的消费者心理特征调查揭示了网络消费者具有哪些心理特点？</div>
+  <textarea id="q5" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q5')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a5')">查看答案</button>
+  </div>
+  <div id="a5" class="answer">
+    1. 消费者主体意识加强。CY公司调查发现消费者比较注重产品个性化。
+  </div>
+</div>
+
+<!-- 题目6 -->
+<div class="card">
+  <div class="q-title">小轶是个大学生，暑假刚开始，在老家无所事事，只能在家里用着破旧的电脑上网游戏不能玩，只能看看网页，和网友用 QQ 聊天。闲来无聊，小轶到 QQ 空间的商城上闲逛着，看到好几个道具蛮称心的，于是点击购买，但是系统提示 Q而不够。于是小轶便到网上寻觅出售 Q 币的信息。到百度上搜索了一下，好多出售信息，点击一个链接，到了百度贴吧上，一个出售 Q 币的广告映入眼帘“50=80Q市、100=180Q币、200=350Q市，信的就加，不信也无所谓!本人可以留手机号码，可以长期合作!(我不会为了几十块钱 Q 币换手机卡吧)”，这个折扣不错，于是小轶联系了卖家留下的QQ 号。卖家要求通过银行卡汇款或者支付宝即时到账付款，小问:“我可以用支付宝，但是为什么你不要建立一个担保交易呢?"，卖家表示:“就这么点钱不会骗你的建立支付宝担保交易麻烦，而且你收到货物了以后不确认收货怎么办，相信我吧，你付款后我马上发货的。”小轶第一次使用即时到账交易，以为和担保交易差不多，于是就在卖家指导下，“顺利”的付款成功了，小轶满心欢喜地表示已经付款成功了，让卖家快点充值到和他聊天的 QQ 账户中，但是发过去的消息如同掉入了无底深渊，毫无回应...
+阅读上述案例并回答问题:</div>  
+  <div class="q-title">6. 什么是"即时到账"？"即时到账"有什么风险？</div>
+  <textarea id="q6" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q6')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a6')">查看答案</button>
+  </div>
+  <div id="a6" class="answer">
+    "即时到账"是指交易资金直接到达交易对方账户的一种即时支付方式。<br>
+    风险：缺乏第三方担保，一旦付款无法撤回，容易被骗。
+  </div>
+</div>
+
+<!-- 题目7 -->
+<div class="card">
+  <div class="q-title">7. 支付宝的"担保"功能在交易中是如何体现的？</div>
+  <textarea id="q7" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q7')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a7')">查看答案</button>
+  </div>
+  <div id="a7" class="answer">
+    支付宝交易是支付宝公司针对网上交易而特别推出的安全付款服务
+  </div>
+</div>
+
+<!-- 题目8 -->
+<div class="card">
+  <div class="q-title">8. 试述电子商务如何降低企业的经营成本？</div>
+  <textarea id="q8" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q8')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a8')">查看答案</button>
+  </div>
+  <div id="a8" class="answer">
+    降低营销成本。网络宣传费用比广告费用大大降低，因此，电子商务可以大大降低营销成本。
+  </div>
+</div>
+
+<!-- 题目9 -->
+<div class="card">
+  <div class="q-title">9. 电子商务系统的框架？</div>
+  <textarea id="q9" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q9')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a9')">查看答案</button>
+  </div>
+  <div id="a9" class="answer">
+    电子商务的应用平台在整个电子商务系统的顶层，面向电子商务系统的最终用户。
+  </div>
+</div>
+
+<!-- 题目10 -->
+<div class="card">
+  <div class="q-title">10. 电子商务可以给企业带来哪些效益？</div>
+  <textarea id="q10" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q10')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a10')">查看答案</button>
+  </div>
+  <div id="a10" class="answer">
+    1) 降低采购成本；<br>
+    2) 降低库存；
+  </div>
+</div>
+
+<!-- 题目11 -->
+<div class="card">
+  <div class="q-title">11. 简述网络广告的特点？</div>
+  <textarea id="q11" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q11')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a11')">查看答案</button>
+  </div>
+  <div id="a11" class="answer">
+    传播对象面广；表现手段丰富多彩；价格便宜；
+  </div>
+</div>
+
+<!-- 题目12 -->
+<div class="card">
+  <div class="q-title">ZJB 是一个销售生鲜食品、半成品食材的社区零售小店，通过推出美食 APP 实现了线下线上的融合，降低了与消费者的沟通成本。消费者在 APP 上可以秀自己的食谱和美食，还可以预约食材和菜单，在约定的时间去小店取食材或享受厨师的现场烹饪服务在 APP 上， ZJB 鼓励用户实时分享菜肴和优惠券信息实现了零成本推广:为食品企业发布有偿广告:为 VIP 付费会员企业提供美食数据分析。根据案例分析回答以下问题:</div>
+  <div class="q-title">12. ZJB 小店开展了哪种电子商务模式？该模式的优点有哪些？</div>
+  <textarea id="q12" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q12')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a12')">查看答案</button>
+  </div>
+  <div id="a12" class="answer">
+    更高效。网上预约提高了 ZJB 的运营效率。<br>
+    更便捷。方便用户实时分享菜肴和优惠券信息。
+  </div>
+</div>
+
+<!-- 题目13 -->
+<div class="card">
+  <div class="q-title">13. ZJB 的主要赢利模式有哪些？</div>
+  <textarea id="q13" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q13')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a13')">查看答案</button>
+  </div>
+  <div id="a13" class="answer">
+    销售模式：销售生鲜食品、半成品食材。<br>
+    广告模式：为食品企业在 APP 上发布广告宣传其产品。
+  </div>
+</div>
+
+<!-- 题目14 -->
+<div class="card">
+  <div class="q-title">14. B2B电子商务模式下的运作模式？</div>
+  <textarea id="q14" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q14')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a14')">查看答案</button>
+  </div>
+  <div id="a14" class="answer">
+    买方集中模式：也称集中销售，一个卖家与多个买家之间的交易模式<br>
+    卖方集中模式：也称集中采购，一个买家与多个卖家之间的交易模式
+  </div>
+</div>
+
+<!-- 题目15 -->
+<div class="card">
+  <div class="q-title">15. 在电子商务时代，现代配送中心的特征有哪些？</div>
+  <textarea id="q15" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q15')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a15')">查看答案</button>
+  </div>
+  <div id="a15" class="answer">
+    物流配送功能集成化<br>
+    物流配送服务系列化
+  </div>
+</div>
+
+<!-- 题目16 -->
+<div class="card">
+  <div class="q-title">北京XX在线拍卖有限公司始建于 2000年，由中国嘉德注资成立。同年XX在线落成网站，开始向新生的中国网民推出每日30个以上的拍卖专场，首开中国艺术品网络交易之先河 2007年XX在线开通 网站，提供了发布个展，主题展，展讯及授权代理多项业务，对于中国网络使用者的核心人群-年轻人而 言无疑是开辟了一个新的斗秀场和游乐场。通过交易平台和交流平台，XX在线搭建了一 个线上展览、评论、交易的“展售一体化”的专业网络平台。根据上述资料，回答下列问题:</div>
+  <div class="q-title">16. "XX在线"属于哪种类型的电子商务？并简述其网站定位。</div>
+  <textarea id="q16" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q16')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a16')">查看答案</button>
+  </div>
+  <div id="a16" class="answer">
+    属于 C2C 电子商务
+  </div>
+</div>
+
+<!-- 题目17 -->
+<div class="card">
+  <div class="q-title">17. 请结合案例，简答拍卖网的三个基本特点。</div>
+  <textarea id="q17" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q17')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a17')">查看答案</button>
+  </div>
+  <div id="a17" class="answer">
+    拍卖必须要有两个以上的买主
+  </div>
+</div>
+
+<!-- 题目18 -->
+<div class="card">
+  <div class="q-title">18. 请结合案例，分析"XX在线"的运营模式。</div>
+  <textarea id="q18" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q18')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a18')">查看答案</button>
+  </div>
+  <div id="a18" class="answer">
+    搭建起一个线上展览、评论、交易的"展售一体化"的专业网络平台。
+  </div>
+</div>
+
+<!-- 题目19 -->
+<div class="card">
+  <div class="q-title">XX优选(是由XX速运倾力打造的以全球优质安全美食为主的网购商城……XX优选完备仓储高效流程。北京仓储中心占地面积 8000 薪，配备专业的多温控区间仓库，可满足-60℃-30℃的“冷冻、冷 藏、常温”及“恒温恒湿”商品的储存需求。同时，依托全球最领先的 WMS 仓储管理系统， 具备完善、高效的订单处 理能力，为产品流通提供了最坚实的保障。XX优选采用冷链直达贴心服务。优选专业先进的全程冷链设备保证货物到 达用户手上仍新鲜如初;优选包装设计精美，应用合理，点滴细节都为保证配送商品品质，提升用户购物体验。根据上述资料，回答下列问题。</div>
+  <div class="q-title">19. XX优选"属于哪种类型的电子商务？并简述其目标用户和网站定位。</div>
+  <textarea id="q19" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q19')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a19')">查看答案</button>
+  </div>
+  <div id="a19" class="answer">
+    属于 B2C 电子商务
+  </div>
+</div>
+
+<!-- 题目20 -->
+<div class="card">
+  <div class="q-title">20. 请指出"XX优选"电子商务所采用的物流模式及其优点。</div>
+  <textarea id="q20" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q20')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a20')">查看答案</button>
+  </div>
+  <div id="a20" class="answer">
+    物流模式：自营物流。<br>
+    优点：主动性强、效率高、适应性强。
+  </div>
+</div>
+
+<!-- 题目21 -->
+<div class="card">
+  <div class="q-title">21. 请结合案例，分析"XX优选"在生鲜电商中的竞争优势。</div>
+  <textarea id="q21" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q21')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a21')">查看答案</button>
+  </div>
+  <div id="a21" class="answer">
+    专业采购严格甄选；完备仓储高效流程；冷链直达贴心服务。
+  </div>
+</div>
+
+<!-- 题目22 -->
+<div class="card">
+  <div class="q-title">“三只松鼠”是由安徽三只松鼠电子商务有限公司于2012年7月推出的互联网森林食品品牌，代表着天然、新鲜以及非过度加工，主要销售坚果、干果和茶叶等产品。上线65天其销售额在淘宝天猫坚果行业跃居第一名，在花茶行业跃居前十名。2013年“双十，时，成立刚刚4个多月的“三只松鼠”当日实现销售额766万元，一举夺得坚果零食类目冠军宝座，并且成功在约定时间内发完10万笔订单。三只松鼠创始人章燎原认为，做互联网食品品牌有两个核心，一是必须让供应链更短，以保证产品的新鲜度;二是要高度重视提升顾客体验。三只松鼠在全国范围内寻找产品的原产地，统一 采取订单式合作，并提前支付预付款，同时保证每一家厂商生产不超过两样产品，并在总部选址上尽量靠近主要产品的原产地。与一些食品连锁商家委托加工、专做贴牌的做法不同的是，三只松鼠在收购原材料之后，先委托当地企业生产加工成半成品，并增加对半成品的检验环节，然后把合格的半成品送回三只松鼠位于芜湖高新区的10000平米的封装工厂中，或存0℃-5℃的冷库，或保存在20℃恒温的全封闭车间。相对于传统销售，这样大大减少了货架期，使商品从生产出来到卖给消费者的时间控制在一个月以内，实现了以销定产。三只松鼠注重把服务意识融入产品当中。三只松鼠的产品被加工得易剥，并附送纸袋、夹子、垃圾袋、纸中和微杂志等配件。产品使用双层包装，并在包装上突出可爱的三只松鼠的形象。此外，只松鼠还注重数据分析，强调以数据化为基础来提升顾客体验，用软件对顾客的购买行为进行分析，主要包括:顾客购买的客单价、二次购买频购买内容、购买打折商品的比例和购买次数等。通过顾客购买行为分析，获得顾客率、消费偏好，以此为依据对不同类型顾客提供不同的服务，顾客每次购买只松鼠产品所收到的包裹都会不一样。</div>
+  <div class="q-title">22. 三只松鼠的商业模式属于哪一类？</div>
+  <textarea id="q22" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q22')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a22')">查看答案</button>
+  </div>
+  <div id="a22" class="answer">
+    B2C商业模式
+  </div>
+</div>
+
+<!-- 题目23 -->
+<div class="card">
+  <div class="q-title">23. 三只松鼠对其供应链的管理措施有哪些？</div>
+  <textarea id="q23" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q23')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a23')">查看答案</button>
+  </div>
+  <div id="a23" class="answer">
+    供应链管理采用的是核心环节自主，非核心外包合作的方式。
+  </div>
+</div>
+
+<!-- 题目24 -->
+<div class="card">
+  <div class="q-title">24. 三只松鼠在加强顾客体验方面采用了哪些措施？</div>
+  <textarea id="q24" placeholder="请填写答案……"></textarea>
+  <div class="bar">
+    <svg class="clear-icon" viewBox="0 0 24 24" fill="#999" onclick="clearTxt('q24')">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#999" stroke-width="2"/>
+    </svg>
+    <button class="show-btn" onclick="showAns('a24')">查看答案</button>
+  </div>
+  <div id="a24" class="answer">
+    三只松鼠不止把产品加工得易剥，双层包装，突出松鼠形象。<br>
+    三只松鼠还注重数据分析，强调以数据化为基础提升顾客体验，用软件对顾客的购买行为进行分析。
+  </div>
+</div>
+
+<script>
+// 清除输入框
+function clearTxt(id){document.getElementById(id).value=''}
+// 显示/隐藏答案
+function showAns(aid){
+  const a=document.getElementById(aid);
+  a.style.display=a.style.display==='block'?'none':'block'
+}
+// 滚动时收起键盘（iOS/Android 通用）
+document.addEventListener('scroll',()=>{
+  if(document.activeElement.tagName==='TEXTAREA') document.activeElement.blur()
+})
+</script>
+</body>
+</html>
